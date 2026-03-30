@@ -1,15 +1,20 @@
 package utils;
 
-import java.io.IOException;
-
 public class FileUploadUtil {
 
-    public static void uploadFileUsingPath(String exePath, String filePath) {
+    public static void uploadFileUsingPath(String autoitPath, String imagePath) {
         try {
-            // The connection: Running the .exe and passing the file path as an argument
-            Runtime.getRuntime().exec(new String[] { exePath, filePath });
-        } catch (IOException e) {
+            Runtime.getRuntime().exec(autoitPath + " " + imagePath);
+        } catch (Exception e) {
+            System.out.println("AutoIt Execution Failed!");
             e.printStackTrace();
         }
+    }
+
+    public static void main(String[] args) {
+        uploadFileUsingPath(
+            "C:\\Users\\nuvvu\\Downloads\\AutoitCode1.exe",
+            "C:\\Users\\nuvvu\\Downloads\\testfile.png"
+        );
     }
 }
